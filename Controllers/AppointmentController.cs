@@ -32,7 +32,7 @@ namespace Hospital_Management.Controllers
 
             var username = User.FindFirst(ClaimTypes.Name)?.Value ?? "Unknown";
 
-            // 🔥 PATIENT VALIDATION
+            // PATIENT VALIDATION
             if (User.IsInRole("Patient"))
             {
                 var uIdClaim = User.FindFirst("UId")?.Value;
@@ -42,7 +42,7 @@ namespace Hospital_Management.Controllers
 
                 int uId = int.Parse(uIdClaim);
 
-                // 🔥 Patient can book only for own ID
+                // Patient can book only for own ID
                 if (dto.PatientId != uId)
                 {
                     return Unauthorized("You can book appointments only for yourself");
@@ -54,24 +54,24 @@ namespace Hospital_Management.Controllers
 
             var inputTime = dto.DateTime;
 
-            // 🔥 Prevent past booking
+            // Prevent past booking
             if (inputTime < DateTime.Now)
             {
                 return BadRequest("Cannot book appointment for past date/time");
             }
 
-            // 🔥 Doctor working hours
+            // Doctor working hours
             if (inputTime.Hour < 10 || inputTime.Hour >= 17)
                 return BadRequest("Doctor available only between 10AM - 5PM");
 
-            // 🔥 Doctor unavailable for next 30 mins
+            // Doctor unavailable for next 30 mins
             var appointmentEndTime = inputTime.AddMinutes(30);
 
             var exists = _context.Appointments.Any(a =>
                 a.DoctorId == dto.DoctorId &&
                 a.Status != "Cancelled" &&
 
-                // 🔥 Overlap validation
+                // Overlap validation
                 inputTime < a.DateTime.AddMinutes(30) &&
                 appointmentEndTime > a.DateTime
             );
@@ -113,7 +113,7 @@ namespace Hospital_Management.Controllers
 
             var username = User.FindFirst(ClaimTypes.Name)?.Value ?? "Unknown";
 
-            // 🔥 ADMIN CAN VIEW ANY PATIENT APPOINTMENTS
+            // ADMIN CAN VIEW ANY PATIENT APPOINTMENTS
             if (!User.IsInRole("Admin"))
             {
                 var uIdClaim = User.FindFirst("UId")?.Value;
@@ -123,7 +123,7 @@ namespace Hospital_Management.Controllers
 
                 int uId = int.Parse(uIdClaim);
 
-                // 🔥 Patient can view only own appointments
+                // Patient can view only own appointments
                 if (patientId != uId)
                 {
                     return Unauthorized("You can view only your own appointments");
@@ -136,7 +136,7 @@ namespace Hospital_Management.Controllers
 
             stopwatch.Stop();
 
-            // 🔥 Write into logs.txt
+            // Write into logs.txt
             _logger.Log(
                 username,
                 "Viewed Patient Appointments",
@@ -157,10 +157,10 @@ namespace Hospital_Management.Controllers
             if (appointment == null)
                 return NotFound("Appointment not found");
 
-            // 🔥 ADMIN CAN RESCHEDULE ANY APPOINTMENT
+            // ADMIN CAN RESCHEDULE ANY APPOINTMENT
             if (!User.IsInRole("Admin"))
             {
-                // 🔥 PATIENT VALIDATION
+                // PATIENT VALIDATION
                 if (User.IsInRole("Patient"))
                 {
                     var uIdClaim = User.FindFirst("UId")?.Value;
@@ -170,14 +170,14 @@ namespace Hospital_Management.Controllers
 
                     int uId = int.Parse(uIdClaim);
 
-                    // 🔥 Patient can reschedule only own appointment
+                    // Patient can reschedule only own appointment
                     if (appointment.PatientId != uId)
                     {
                         return Unauthorized("You can reschedule only your own appointments");
                     }
                 }
 
-                // 🔥 DOCTOR VALIDATION
+                // DOCTOR VALIDATION
                 if (User.IsInRole("Doctor"))
                 {
                     var dIdClaim = User.FindFirst("DId")?.Value;
@@ -187,7 +187,7 @@ namespace Hospital_Management.Controllers
 
                     int dId = int.Parse(dIdClaim);
 
-                    // 🔥 Doctor can reschedule only own appointments
+                    // Doctor can reschedule only own appointments
                     if (appointment.DoctorId != dId)
                     {
                         return Unauthorized("You can reschedule only your own appointments");
@@ -195,20 +195,20 @@ namespace Hospital_Management.Controllers
                 }
             }
 
-            // 🔥 Prevent past date/time
+            // Prevent past date/time
             if (dto.NewDateTime < DateTime.Now)
             {
                 return BadRequest("Cannot reschedule to past date/time");
             }
 
-            // 🔥 30-minute overlap validation
+            // 30-minute overlap validation
             var appointmentEndTime = dto.NewDateTime.AddMinutes(30);
 
             var exists = _context.Appointments.Any(x =>
                 x.DoctorId == appointment.DoctorId &&
                 x.AppointmentId != dto.AppointmentId &&
                 x.Status != "Cancelled" &&
-                // 🔥 Overlap check
+                // Overlap check
                 dto.NewDateTime < x.DateTime.AddMinutes(30) &&
                 appointmentEndTime > x.DateTime
             );
@@ -218,11 +218,11 @@ namespace Hospital_Management.Controllers
                 return BadRequest("Doctor already booked");
             }
 
-            // 🔥 Update appointment
+            // Update appointment
             appointment.DateTime = dto.NewDateTime;
             appointment.Status = "Rescheduled";
 
-            // 🔥 Audit fields
+            // Audit fields
             appointment.UpdatedBy = username;
             appointment.UpdatedAt = DateTime.Now;
 
@@ -230,7 +230,7 @@ namespace Hospital_Management.Controllers
 
             stopwatch.Stop();
 
-            // 🔥 txt logging
+            // txt logging
             _logger.Log(
                 username,
                 "Rescheduled Appointment",
@@ -254,7 +254,7 @@ namespace Hospital_Management.Controllers
             if (appointment == null)
                 return NotFound("Appointment not found");
 
-            // 🔥 ADMIN CAN CANCEL ANY APPOINTMENT
+            // ADMIN CAN CANCEL ANY APPOINTMENT
             if (User.IsInRole("Admin"))
             {
                 appointment.Status = "Cancelled";
@@ -275,7 +275,7 @@ namespace Hospital_Management.Controllers
                 return Ok("Appointment cancelled by Admin");
             }
 
-            // 🔥 PATIENT VALIDATION
+            // PATIENT VALIDATION
             if (User.IsInRole("Patient"))
             {
                 var uIdClaim = User.FindFirst("UId")?.Value;
@@ -285,14 +285,14 @@ namespace Hospital_Management.Controllers
 
                 int uId = int.Parse(uIdClaim);
 
-                // 🔥 Patient can cancel only own appointment
+                // Patient can cancel only own appointment
                 if (appointment.PatientId != uId)
                 {
                     return Unauthorized("You can cancel only your own appointments");
                 }
             }
 
-            // 🔥 DOCTOR VALIDATION
+            // DOCTOR VALIDATION
             if (User.IsInRole("Doctor"))
             {
                 var dIdClaim = User.FindFirst("DId")?.Value;
@@ -302,14 +302,14 @@ namespace Hospital_Management.Controllers
 
                 int dId = int.Parse(dIdClaim);
 
-                // 🔥 Doctor can cancel only own appointments
+                // Doctor can cancel only own appointments
                 if (appointment.DoctorId != dId)
                 {
                     return Unauthorized("You can cancel only your own appointments");
                 }
             }
 
-            // 🔥 SOFT DELETE
+            // SOFT DELETE
             appointment.Status = "Cancelled";
 
             appointment.UpdatedBy = username;
@@ -334,10 +334,10 @@ namespace Hospital_Management.Controllers
         {
             var stopwatch = Stopwatch.StartNew();
 
-            // 🔥 Get logged-in username
+            // Get logged-in username
             var username = User.FindFirst(ClaimTypes.Name)?.Value ?? "Unknown";
 
-            // 🔥 ADMIN CAN VIEW ANY DOCTOR APPOINTMENTS
+            // ADMIN CAN VIEW ANY DOCTOR APPOINTMENTS
             if (!User.IsInRole("Admin"))
             {
                 var dIdClaim = User.FindFirst("DId")?.Value;
@@ -347,7 +347,7 @@ namespace Hospital_Management.Controllers
 
                 int dId = int.Parse(dIdClaim);
 
-                // 🔥 Doctor can view only own appointments
+                // Doctor can view only own appointments
                 if (doctorId != dId)
                 {
                     return Unauthorized("You can view only your own appointments");
@@ -360,7 +360,7 @@ namespace Hospital_Management.Controllers
 
             stopwatch.Stop();
 
-            // 🔥 Log into txt file
+            // Log into txt file
             _logger.Log(
                 username,
                 "Viewed Doctor Appointments",
@@ -377,14 +377,14 @@ namespace Hospital_Management.Controllers
         {
             var stopwatch = Stopwatch.StartNew();
 
-            // 🔥 Get logged-in username
+            // Get logged-in username
             var username = User.FindFirst(ClaimTypes.Name)?.Value ?? "Unknown";
 
             var appointments = _context.Appointments.ToList();
 
             stopwatch.Stop();
 
-            // 🔥 Log into txt file
+            // Log into txt file
             _logger.Log(
                 username,
                 "Viewed All Appointments",

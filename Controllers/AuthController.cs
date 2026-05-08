@@ -36,6 +36,19 @@ public class AuthController : ControllerBase
         if (existingUser != null)
             return BadRequest("Username already exists");
 
+        // 🔥 Role validation
+        var validRoles = new[] { "admin", "patient", "doctor" };
+
+        if (!validRoles.Contains(dto.Role.ToLower()))
+        {
+            return BadRequest("Invalid role");
+        }
+
+        if (string.IsNullOrWhiteSpace(dto.Email) || !dto.Email.Contains("@"))
+        {
+            return BadRequest("Invalid EmailId");
+        }
+
         var user = new User
         {
             Username = dto.Username,
@@ -101,6 +114,11 @@ public class AuthController : ControllerBase
 
         if (user == null)
             return Unauthorized("Invalid credentials");
+
+        user.UpdatedBy = user.Username;
+        user.UpdatedAt = DateTime.Now;
+
+        _context.SaveChanges();
 
         var token = _jwt.GenerateToken(user);
         stopwatch.Stop();

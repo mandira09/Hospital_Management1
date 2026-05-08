@@ -75,3 +75,28 @@
 [08-05-2026 02:47:09] | User: Soorya | Operation: User Login | Time Taken: 9 ms
 [08-05-2026 02:48:09] | User: Soorya | Operation: Viewed Doctor Appointments | Time Taken: 8 ms
 [08-05-2026 02:48:41] | User: Soorya | Operation: Rescheduled Appointment | Time Taken: 31 ms
+[08-05-2026 10:16:18] | User: admin | Operation: User Login | Time Taken: 3845 ms
+[08-05-2026 10:21:36] | User: admin | Operation: User Login | Time Taken: 2881 ms
+[08-05-2026 10:23:47] | User: admin | Operation: Registered User | Time Taken: 6173 ms
+[08-05-2026 10:26:57] | User: Rohit Verma | Operation: User Login | Time Taken: 178 ms
+[08-05-2026 10:28:17] | User: admin | Operation: User Login | Time Taken: 42 ms
+[08-05-2026 10:28:46] | User: admin | Operation: Registered User | Time Taken: 5632 ms
+[08-05-2026 10:41:33] | User: admin | Operation: User Login | Time Taken: 3737 ms
+[08-05-2026 10:43:06] | User: admin | Operation: Added Patient | Time Taken: 287 ms
+[08-05-2026 10:48:46] | User: admin | Operation: User Login | Time Taken: 2917 ms
+[08-05-2026 10:54:25] | User: admin | Operation: User Login | Time Taken: 2746 ms
+[08-05-2026 10:57:53] | User: admin | Operation: User Login | Time Taken: 1151 ms
+[08-05-2026 10:58:27] | User: admin | Operation: Viewed All Patients | Time Taken: 35 ms
+[08-05-2026 10:58:36] | User: admin | Operation: Viewed a patient | Time Taken: 65 ms
+[08-05-2026 11:09:19] | User: admin | Operation: User Login | Time Taken: 1344 ms
+[08-05-2026 11:10:26] | User: admin | Operation: Created Bill | Time Taken: 131 ms
+[08-05-2026 11:10:52] | User: admin | Operation: Bill Payment Completed | Time Taken: 77 ms
+[08-05-2026 11:20:07] | User: admin | Operation: User Login | Time Taken: 1266 ms
+[08-05-2026 11:20:39] | User: admin | Operation: Created Bill | Time Taken: 99 ms
+[08-05-2026 11:20:49] | User: admin | Operation: Bill Payment Completed | Time Taken: 71 ms
+[08-05-2026 11:20:55] | User: admin | Operation: Viewed Patient Bills | Time Taken: 35 ms
+[08-05-2026 11:21:30] | User: Daya | Operation: User Login | Time Taken: 21 ms
+[08-05-2026 11:21:49] | User: Daya | Operation: Viewed Patient Bills | Time Taken: 9 ms
+[08-05-2026 11:22:16] | User: admin | Operation: User Login | Time Taken: 13 ms
+[08-05-2026 11:22:59] | User: admin | Operation: Viewed All Patients | Time Taken: 26 ms
+[08-05-2026 11:24:53] | User: admin | Operation: Added Patient | Time Taken: 23 ms

@@ -29,6 +29,17 @@ namespace Hospital_Management.Controllers
         {
             var stopwatch = Stopwatch.StartNew();
             var username = User.FindFirst(ClaimTypes.Name)?.Value ?? "Unknown";
+
+            if (string.IsNullOrWhiteSpace(dto.Email) || !dto.Email.Contains("@"))
+            {
+                return BadRequest("Invalid EmailId");
+            }
+
+            if (string.IsNullOrWhiteSpace(dto.Contact) || dto.Contact.Length != 10)
+            {
+                return BadRequest("Invalid Mobile Number");
+            }
+
             var patient = new Patient
             {
                 Name = dto.Name,

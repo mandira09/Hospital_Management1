@@ -16,7 +16,7 @@ namespace Hospital_Management.Models
         [Required]
         public string Contact { get; set; }
         public string Email { get; set; }
-        public int UserId { get; set; }
+        public int? UserId { get; set; }
         public string? CreatedBy { get; set; }
         public DateTime? CreatedAt { get; set; }
 
